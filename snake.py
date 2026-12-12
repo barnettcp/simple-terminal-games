@@ -11,18 +11,14 @@ def main(stdscr):
     stdscr.timeout(100) # refresh speed in ms (lower = faster)
 
     sh, sw = stdscr.getmaxyx()
-    w = curses.newin(sh, sw, 0, 0)
+    w = curses.newwin(sh, sw, 0, 0)
     w.keypad(1)
     w.timeout(100)
 
     # Initial snake position (middle of the screen) & 3 Body segments
     snk_x = sw // 4
     snk_y = sh // 2
-    snake = [
-            [snk_y, snk_x], 
-            [snk_y, snk_x - 1], 
-            [snk_y, snk_x -2]
-            ]
+    snake = [[snk_y, snk_x], [snk_y, snk_x - 1], [snk_y, snk_x -2]]
 
     # First piece of food
     food = [sh // 2, sw // 2]
@@ -47,7 +43,7 @@ def main(stdscr):
                 key = next_key
 
         # Calculate new head coordinates
-        new_head = [snake[0][0], snake[0],[1]]
+        new_head = [snake[0][0], snake[0][1]]
         if key == curses.KEY_DOWN:
             new_head[0] += 1
         if key == curses.KEY_UP:
