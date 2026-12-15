@@ -31,8 +31,8 @@ def main(stdscr):
 
     while True:
         stdscr.clear()
-        stdscr.addstr(0, 2, f"BATTLESHIP   Guesses: {guesses}   HITS {len(hits)}/{len(ships)}")
-        stdscr.addstr(2, 3, " ".join(f"{n:,2}" for n in range(1, SIZE + 1)))
+        stdscr.addstr(0, 0, f"BATTLESHIP   Guesses: {guesses}   HITS {len(hits)}/{len(ships)}")
+        stdscr.addstr(2, 3, " ".join(f"{n:<2}" for n in range(1, SIZE + 1)))
 
         for row in range(SIZE):
             stdscr.addstr(3 + row, 0, f"{ROWS[row]}  ")
