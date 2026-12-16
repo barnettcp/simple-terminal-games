@@ -66,4 +66,24 @@ def main(stdscr):
             stdscr.getch()
             break
 
+        key = stdscr.getch()
+        if key in (ord("q"), ord("Q")):
+            break
+        elif key in (curses.KEY_UP, ord("w")):
+            r = (r - 1) % ROWS
+        elif key in (curses.KEY_DOWN, ord("s")):
+            r = (r + 1) % ROWS
+        elif key in (curses.KEY_LEFT, ord("a")):
+            c = (c - 1) % COLS
+        elif key in (curses.KEY_RIGHT, ord("d")):
+            c = (c +1) % COLS
+        elif key in (ord(" "), 10, 13, curses.KEY_ENTER):
+            pos = (r, c)
+            if pos not in matched and pos not in flipped:
+                flipped.append(pos)
+                msg = f"Revealed {board[r][c]}"
+
+if __name__ == "__main__":
+    curses.wrapper(main)
+
 
